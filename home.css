@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 .hero{background:#cfe4f7 url(liquid.jpg) center/cover;padding:124px 20px 96px}
 .box{max-width:432px;margin:0 auto;background:rgba(255,255,255,.45);backdrop-filter:blur(14px);border-radius:22px;padding:12px}
 .modes{display:flex;gap:4px;margin-bottom:8px}
-.modes button{flex:1;min-height:44px;border:0;border-radius:14px;background:transparent;font-weight:500;color:#15181b}
+.modes button{flex:1 1 auto;padding:0 8px;font-size:16px;white-space:nowrap;min-height:44px;border:0;border-radius:14px;background:transparent;font-weight:500;color:#15181b}
 .modes button[aria-pressed=true]{background:rgba(255,255,255,.85);font-weight:600}
 .field{background:rgba(255,255,255,.88);border-radius:14px;padding:14px 16px;margin-bottom:8px}
 .field label,.field .cap{display:block;font-size:14px;color:#4b5156}
@@ -23,6 +23,8 @@ html{scroll-behavior:smooth}
 .row input,.row output{flex:1;width:100%;border:0;padding:0;background:transparent;font:600 28px/1.4 Archivo,Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .row select{flex:none;min-height:44px;border:0;background:transparent;font-size:17px;font-weight:500}
 .row .unit{flex:none;font-weight:500}
+.flip{display:grid;place-items:center;width:44px;height:44px;margin:-26px auto -18px;position:relative;z-index:1;border:0;border-radius:50%;background:#fff;color:#15181b;box-shadow:0 2px 10px rgba(40,70,110,.18)}
+.flip:hover{background:#15181b;color:#fff}
 .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:14px;background:#15181b;color:#fff;font-size:17px;font-weight:600;text-decoration:none;text-align:center}
 .btn:hover{background:#3a4147;color:#fff}
 .box .fine{padding:10px 4px 0;font-size:14px;color:#2f353a;text-align:center}

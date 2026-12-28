@@ -10,19 +10,19 @@ class DCLogic {
 }
 const SL = window.SL = {
   // Units per euro. Used if the live rates cannot be loaded.
-  rates: { USD: 1.0695, EUR: 1, JPY: 173.22, GBP: 0.8371, AUD: 1.6412, SGD: 1.3894, CAD: 1.5361, CHF: 0.9249, MXN: 21.32, BRL: 6.042, KRW: 1426.5 },
+  rates: { USD: 1.0695, EUR: 1, JPY: 173.22, GBP: 0.8371, HKD: 8.3825, AUD: 1.6412, SGD: 1.3894, CAD: 1.5361, CHF: 0.9249, MXN: 21.32, BRL: 6.042, KRW: 1426.5 },
   date: '24 December 2026',
   start(Component, template) {
     SL.template = template;
     SL.root = document.getElementById('app');
     SL.view = new Component({});
     // The homepage passes the amount and pair in the address.
-    const ask = new URLSearchParams(location.search), amount = Number(ask.get('amount')), known = /^(USDC|EURC|JPYC|GBPA|AUDD|XSGD|MXNB)$/;
+    const ask = new URLSearchParams(location.search), amount = Number(ask.get('amount')), known = /^(EUR|USD|GBP|HKD|AUD|CAD|JPY|SGD|USDC|EURC|JPYC|GBPA|AUDD|XSGD)$/;
     if ('sell' in SL.view.state && amount > 0 && known.test(ask.get('sell')) && known.test(ask.get('buy')) && ask.get('sell') !== ask.get('buy'))
-      SL.view.state = { ...SL.view.state, sell: ask.get('sell'), buy: ask.get('buy'), amount, text: amount.toLocaleString('en-US') };
+      SL.view.state = { ...SL.view.state, sell: ask.get('sell'), buy: ask.get('buy'), mode: ask.get('mode') === 'otc' ? 'otc' : 'quote', amount, text: amount.toLocaleString('en-US') };
     SL.render();
     if (SL.view.componentDidMount) SL.view.componentDidMount();
-    fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,JPY,GBP,AUD,SGD,CAD,CHF,MXN,BRL,KRW')
+    fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,JPY,GBP,HKD,AUD,SGD,CAD,CHF,MXN,BRL,KRW')
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(d => {
         if (!Object.keys(SL.rates).every(k => k === 'EUR' || d.rates[k] > 0)) return;

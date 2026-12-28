@@ -16,15 +16,17 @@
 <main class="home"><section class="hero" aria-label="Try an intent">
 <div class="box">
 <div class="modes" role="group" aria-label="What do you want to do?">
-<button type="button" data-mode="fx" aria-pressed="true">Exchange</button>
+<button type="button" data-mode="fx" aria-pressed="true">FX Quote</button>
+<button type="button" data-mode="otc" aria-pressed="false">FX OTC</button>
 <button type="button" data-mode="lend" aria-pressed="false">Lend</button>
 <button type="button" data-mode="earn" aria-pressed="false">Earn</button>
 </div>
 <div class="field"><label for="amt" id="amt-label">You sell</label><div class="row"><input id="amt" inputmode="decimal" autocomplete="off" value="10,000"><select id="from" aria-label="Currency you have"></select></div></div>
-<div data-panel="fx">
-<div class="field"><span class="cap">You receive, about</span><div class="row"><output id="got" for="amt from to">9,350.16</output><select id="to" aria-label="Currency you want"></select></div></div>
+<div data-panel="swap">
+<button type="button" class="flip" id="flip" aria-label="Swap the two currencies"><svg aria-hidden="true" width="16" height="18" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 1v17M1 14l4 4 4-4M13 19V2M9 6l4-4 4 4"></path></svg></button>
+<div class="field"><span class="cap">You receive, about</span><div class="row"><output id="got" for="amt from to">10,695.00</output><select id="to" aria-label="Currency you want"></select></div></div>
 <a class="btn" id="go" href="app.html">See quotes</a>
-<p class="fine">Mid-market estimate. This is a demo, not a trade.</p>
+<p class="fine" id="line">1 EUR = 1.0695 USD, mid-market. Demo only.</p>
 </div>
 <div data-panel="lend" hidden>
 <div class="field"><label for="rate">Lowest fixed rate you’ll accept, a year</label><div class="row"><input id="rate" inputmode="decimal" autocomplete="off" value="5.0"><span class="unit">%</span><select id="term" aria-label="How long to lend for"><option>30 days</option><option selected>90 days</option><option>180 days</option></select></div></div>
@@ -48,7 +50,7 @@
 <section class="wrap band" id="products">
 <h2>What’s inside</h2>
 <div class="cards">
-<article class="card" id="solvers"><div class="art"><span>USDC</span><span>EURC</span></div><h3>Solvers</h3><p>They find the best route for your FX order. Lending is next, and still in design.</p><a href="app.html">Try a quote</a></article>
+<article class="card" id="solvers"><div class="art"><span>EUR</span><span>USD</span></div><h3>Solvers</h3><p>They find the best route for your FX order. Lending is next, and still in design.</p><a href="app.html">Try a quote</a></article>
 <article class="card" id="vaults"><div class="art b"><span>FX</span><span>Lend</span><span>Earn</span></div><h3>Vaults</h3><p>Each vault runs one strategy for you, within written limits.</p><em>In design</em></article>
 <article class="card" id="standard"><div class="art c"><span>FXIntent</span></div><h3>FX Intent standard</h3><p>One open format for quotes in stablecoins and bank money.</p><a href="eip.html">Read the draft</a></article>
 <article class="card" id="network"><div class="art d"><span>PSP 1</span><span>PSP 2</span></div><h3>PSP network</h3><p>Payment companies quote with their own prices and limits.</p><a href="quote-rules.html">See partner screens</a></article>
