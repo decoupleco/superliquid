@@ -19,7 +19,6 @@
 <button type="button" data-mode="fx" aria-pressed="true">FX Quote</button>
 <button type="button" data-mode="otc" aria-pressed="false">FX OTC</button>
 <button type="button" data-mode="lend" aria-pressed="false">Lend</button>
-<button type="button" data-mode="earn" aria-pressed="false">Earn</button>
 </div>
 <div class="field"><label for="amt" id="amt-label">You sell</label><div class="row"><input id="amt" inputmode="decimal" autocomplete="off" value="10,000"><select id="from" aria-label="Currency you have"></select></div></div>
 <div data-panel="swap">
@@ -32,11 +31,6 @@
 <div class="field"><label for="rate">Lowest fixed rate you’ll accept, a year</label><div class="row"><input id="rate" inputmode="decimal" autocomplete="off" value="5.0"><span class="unit">%</span><select id="term" aria-label="How long to lend for"><option>30 days</option><option selected>90 days</option><option>180 days</option></select></div></div>
 <a class="btn" href="#solvers">See how lending will work</a>
 <p class="fine">In design. You set the rate. This isn’t an offer.</p>
-</div>
-<div data-panel="earn" hidden>
-<div class="field"><label for="plan">Vault strategy</label><div class="row"><select id="plan" style="flex:1"><option>FX: quote currency pairs</option><option>Lend: fixed-term loans</option><option>Earn: managed yield</option></select></div></div>
-<a class="btn" href="#vaults">See how vaults will work</a>
-<p class="fine">In design. Not open for deposits.</p>
 </div>
 </div>
 </section>
@@ -51,7 +45,6 @@
 <h2>What’s inside</h2>
 <div class="cards">
 <article class="card" id="solvers"><div class="art"><span>EUR</span><span>USD</span></div><h3>Solvers</h3><p>They find the best route for your FX order. Lending is next, and still in design.</p><a href="app.html">Try a quote</a></article>
-<article class="card" id="vaults"><div class="art b"><span>FX</span><span>Lend</span><span>Earn</span></div><h3>Vaults</h3><p>Each vault runs one strategy for you, within written limits.</p><em>In design</em></article>
 <article class="card" id="standard"><div class="art c"><span>FXIntent</span></div><h3>FX Intent standard</h3><p>One open format for quotes in stablecoins and bank money.</p><a href="eip.html">Read the draft</a></article>
 <article class="card" id="network"><div class="art d"><span>PSP 1</span><span>PSP 2</span></div><h3>PSP network</h3><p>Payment companies quote with their own prices and limits.</p><a href="quote-rules.html">See partner screens</a></article>
 </div>

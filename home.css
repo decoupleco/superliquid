@@ -32,7 +32,7 @@ html{scroll-behavior:smooth}
 .lead>div{flex:1 1 460px;max-width:620px}
 .lead p{margin-top:16px;max-width:46ch}
 .lead .btn{flex:0 0 auto}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
 .card{background:#fff;border-radius:20px;padding:10px 10px 12px;display:flex;flex-direction:column}
 .card>:not(.art){margin-inline:10px}
 .card h3{margin-top:20px}
@@ -40,7 +40,7 @@ html{scroll-behavior:smooth}
 .card a,.card em{margin-top:auto;min-height:44px;display:flex;align-items:center;font-style:normal;font-weight:500;font-size:16px;text-decoration:none;color:#1f5f8b}
 .card a:hover{color:#15181b}
 .card em{color:#5b6166}
-.art{height:176px;border-radius:12px;background:url(liquid.jpg) 0 20%/420% auto;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:8px}
+.art{height:176px;border-radius:12px;background:url(liquid.jpg) 0 20%/320% auto;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:8px}
 .art.b{background-position:72% 40%}.art.c{background-position:32% 85%}.art.d{background-position:98% 92%}
 .art span{background:rgba(255,255,255,.82);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:500}
 .faq{display:grid;grid-template-columns:1fr 2fr;gap:24px 40px}
@@ -55,6 +55,5 @@ html{scroll-behavior:smooth}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a{color:#15181b;min-height:44px;display:flex;align-items:center;text-decoration:none}
 .foot a:hover{text-decoration:underline}
-@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.band{padding-top:80px}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.band{padding-top:80px}.cards{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top{padding:14px 20px}.top nav a:not(:last-child){display:none}.wrap{padding-inline:20px}.hero{padding:92px 16px 48px}.lead{padding-top:48px}.lead .btn{flex:1 1 100%}.cards{grid-template-columns:minmax(0,1fr)}}
